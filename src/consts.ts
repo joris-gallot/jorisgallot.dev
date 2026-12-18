@@ -3,7 +3,7 @@ import type { Metadata, Product, Site, Socials } from '@types'
 export const SITE: Site = {
   name: 'Joris Gallot',
   title: 'Joris Gallot · Software engineer',
-  description: 'Independent software engineer building apps and open source projects. Creator of Reviu, Kinora, depesh, Glanou and Skrib. Available for freelance work.',
+  description: 'Independent software engineer building apps and open source projects. Creator of Reviu, Kinora, depesh, Furet, Glanou and Skrib. Available for freelance work.',
   email: 'hi@jorisgallot.dev',
   availability: 'Available for freelance work',
 }
@@ -58,6 +58,18 @@ export const PRODUCTS: Product[] = [
       { label: 'Stack', value: 'TypeScript · Vue' },
       { label: 'Platform', value: 'MCP · Web' },
       { label: 'Model', value: 'Free + Paid' },
+    ],
+  },
+  {
+    key: 'furet',
+    name: 'Furet',
+    tagline: 'A file manager for macOS that finds files as you type. It searches the folder in front of you and every folder under it, and each folder keeps its own sort.',
+    href: 'https://furet.app',
+    repoURL: 'https://github.com/furet-app/furet',
+    specs: [
+      { label: 'Stack', value: 'Rust · Swift · AppKit' },
+      { label: 'Platform', value: 'macOS' },
+      { label: 'Model', value: 'Free + Pro' },
     ],
   },
   {

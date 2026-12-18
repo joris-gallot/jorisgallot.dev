@@ -54,6 +54,7 @@ export const PRODUCTS: Product[] = [
     name: 'depesh',
     tagline: 'An inbox for your AI agent. Ask Claude, ChatGPT, Codex or Cursor to send a message or files to someone, and their agent reads it from their inbox.',
     href: 'https://depesh.app',
+    repoURL: 'https://github.com/depesh-app/depesh',
     specs: [
       { label: 'Stack', value: 'TypeScript · Vue' },
       { label: 'Platform', value: 'MCP · Web' },

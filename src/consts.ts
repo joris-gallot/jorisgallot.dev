@@ -3,7 +3,7 @@ import type { Metadata, Product, Site, Socials } from '@types'
 export const SITE: Site = {
   name: 'Joris Gallot',
   title: 'Joris Gallot · Software engineer',
-  description: 'Independent software engineer building apps and open source projects. Creator of Reviu, Kinora, depesh, Huroo, Glanou and Skrib. Available for freelance work.',
+  description: 'Independent software engineer building apps and open source projects. Creator of Reviu, Kinora, depesh, Huroo, Glanou, Skrib and Talari. Available for freelance work.',
   email: 'hi@jorisgallot.dev',
   availability: 'Available for freelance work',
 }
@@ -24,6 +24,18 @@ export const PROJECTS = {
 } as const satisfies Metadata
 
 export const PRODUCTS: Product[] = [
+  {
+    key: 'talari',
+    name: 'Talari',
+    tagline: 'A native macOS client for Hermes Agent gateways. All your agents in one sidebar, replies as they stream, and the commands they want to run waiting for your answer.',
+    href: 'https://talari.dev',
+    repoURL: 'https://github.com/joris-gallot/talari',
+    specs: [
+      { label: 'Stack', value: 'TypeScript · Native Shell' },
+      { label: 'Platform', value: 'macOS' },
+      { label: 'Model', value: 'Free · MIT' },
+    ],
+  },
   {
     key: 'reviu',
     name: 'Reviu',

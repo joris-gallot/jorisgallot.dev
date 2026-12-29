@@ -24,7 +24,7 @@ TypeScript stays on 6.x: 7.x is the native (Go) compiler with no JS API, which b
 
 ## Architecture
 
-**Design concept**: the whole site is a terminal session. Each page is a sequence of prompt lines (`Cmd.astro` renders `joris@dev:~$ <cmd>`, as `h2` when `heading` is set) followed by indented output blocks (`.term-out`, left border). Home (`TerminalHome.astro`, shared component) runs `whoami` (with avatar) / `ls products/` / `ls -t open-source/` / `ls -t writing/` / `cat contact.txt` and ends with a static block cursor. Detail pages are `cat open-source/<id>.md` with markdown rendered glow-style (`.prose-term`: green `##` pseudo-prefixes on headings). 404 is a `bash: cd:` error. `TermRow.astro` is the shared `ls`-style listing row (name in blue, ISO date dim, description).
+**Design concept**: the whole site is a terminal session. Each page is a sequence of prompt lines (`Cmd.astro` renders `joris@dev:~$ <cmd>`, as `h2` when `heading` is set) followed by indented output blocks (`.term-out`, left border). Home (`TerminalHome.astro`, shared component) runs `whoami` (with avatar) / `ls apps/` / `ls -t open-source/` / `ls -t writing/` / `cat contact.txt` and ends with a static block cursor. Detail pages are `cat open-source/<id>.md` with markdown rendered glow-style (`.prose-term`: green `##` pseudo-prefixes on headings). 404 is a `bash: cd:` error. `TermRow.astro` is the shared `ls`-style listing row (name in blue, ISO date dim, description).
 
 **Session-replay animation**: on load, commands "type" via a `clip-path` steps() animation (`.cmd-type`) and their output blocks fade in right after (`.seq-out`); stagger is driven by a `--seq` CSS var set inline (Cmd takes an `index` prop, outputs set `style="--seq: n"`). The final prompt cursor blinks (`.cursor-blink`). Everything is wrapped in `prefers-reduced-motion: no-preference`; layout is static (opacity/clip only, no CLS). When adding a home section, increment the `--seq` chain including the final prompt.
 
@@ -36,7 +36,7 @@ TypeScript stays on 6.x: 7.x is the native (Go) compiler with no JS API, which b
 
 **Routing**: dynamic pages (`src/pages/blog/[...slug].astro`, `projects/[...slug].astro`) build from `getStaticPaths()`, which filters out `draft: true` entries; index pages sort by `date` desc. Non-HTML endpoints: `rss.xml.ts`, `robots.txt.ts`, plus sitemap via integration.
 
-**Site config** (`src/consts.ts`): single source for site identity, email, availability line, umami config, `PRODUCTS` (Reviu, Kinora with spec rows), socials. Edit here, not in components. Product screenshots live in `src/images/products/<key>-{light,dark}.png` and render under each `ls products/` row (light/dark swap via the `dark:` variant, which is redefined in `global.css` to follow the 3-state theme).
+**Site config** (`src/consts.ts`): single source for site identity, email, availability line, umami config, `PRODUCTS` (the apps, paid or free, with spec rows), socials. Edit here, not in components. App screenshots live in `src/images/products/<key>-{light,dark}.png` and render under each `ls apps/` row (light/dark swap via the `dark:` variant, which is redefined in `global.css` to follow the 3-state theme).
 
 **Imports**: path alias `@*` -> `src/*` (e.g. `@components/...`, `@layouts/...`, `@consts`, `@types`). Use it instead of relative paths.
 
